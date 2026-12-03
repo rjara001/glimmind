@@ -4,11 +4,11 @@
 // Do NOT hardcode the port here. firebase.json already declares
 // emulators.functions.env.FIRESTORE_EMULATOR_HOST and keeps it in sync with
 // emulators.firestore.port; this file used to force localhost:8080, which
-// survived the 2026-10-02 port migration (8080 -> 9080) and silently pointed
+// survived the 2026-10-02 port migration (8080 -> 8280) and silently pointed
 // every function at a different project's Firestore emulator. Only fill it in
 // when nothing else set it, and match firebase.json's firestore port.
 if (process.env.FUNCTIONS_EMULATOR === "true" && !process.env.FIRESTORE_EMULATOR_HOST) {
-  process.env.FIRESTORE_EMULATOR_HOST = "localhost:9080";
+  process.env.FIRESTORE_EMULATOR_HOST = "localhost:8280";
 }
 
 const { initializeApp } = require("firebase-admin/app");

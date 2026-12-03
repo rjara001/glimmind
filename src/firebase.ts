@@ -91,9 +91,9 @@ function markEmulatorsConnected(): void {
 
 if (isUsingEmulators && !hasEmulatorsConnected()) {
   try {
-    connectAuthEmulator(auth, "http://localhost:9099", { disableWarnings: true });
-    connectFirestoreEmulator(db, "localhost", 9080);
-    connectFunctionsEmulator(functions, "localhost", 9001);
+    connectAuthEmulator(auth, "http://localhost:9299", { disableWarnings: true });
+    connectFirestoreEmulator(db, "localhost", 8280);
+    connectFunctionsEmulator(functions, "localhost", 5201);
     markEmulatorsConnected();
     console.log("🔥 Modo local: Emuladores conectados");
   } catch (e) {

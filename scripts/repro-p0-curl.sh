@@ -14,9 +14,9 @@
 
 set -uo pipefail
 
-AUTH="http://localhost:9099"
-FS="http://localhost:9080"
-FN="http://localhost:9001/fladycard-22a3e/us-central1"
+AUTH="http://localhost:9299"
+FS="http://localhost:8280"
+FN="http://localhost:5201/fladycard-22a3e/us-central1"
 PROJECT="fladycard-22a3e"
 DOC="$FS/v1/projects/$PROJECT/databases/(default)/documents"
 ADMIN="Authorization: Bearer owner"
@@ -108,8 +108,8 @@ note "declared ceiling: plans.json tiers.premium.maxCards = $CEILING"
 
 # ------------------------------------------------------------------ 0. emulators
 step "0. Emulators reachable"
-curl -s --max-time 3 "$FS/" >/dev/null || abort "Firestore emulator is not answering on :9080. Start it with: npm run emulators"
-good "Firestore emulator on :9080"
+curl -s --max-time 3 "$FS/" >/dev/null || abort "Firestore emulator is not answering on :8280. Start it with: npm run emulators"
+good "Firestore emulator on :8280"
 
 # ------------------------------------------------------------------ 1. the user
 step "1. Create a throwaway Premium account"

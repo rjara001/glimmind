@@ -24,8 +24,8 @@
 
 set -uo pipefail
 
-AUTH="http://localhost:9099"
-FN="http://localhost:9001/fladycard-22a3e/us-central1"
+AUTH="http://localhost:9299"
+FN="http://localhost:5201/fladycard-22a3e/us-central1"
 AI_LIMIT=10        # RATE_LIMITS.aiGroup.requests, utils/rateLimit.js:5
 CONTROL_LIMIT=20   # RATE_LIMITS.createList.requests
 BURST=$((AI_LIMIT + 1))
@@ -61,9 +61,9 @@ note "every other measured route answers HTTP 429 past its tier"
 
 # ------------------------------------------------------------------ 0. emulators
 step "0. Emulators reachable"
-curl -s --max-time 3 "http://localhost:9080/" >/dev/null || abort "Firestore emulator is not answering on :9080. Start it with: npm run emulators"
-curl -s --max-time 3 "$FN/" >/dev/null || abort "Functions emulator is not answering on :9001. Start it with: npm run emulators"
-good "emulators on :9080 and :9001"
+curl -s --max-time 3 "http://localhost:8280/" >/dev/null || abort "Firestore emulator is not answering on :8280. Start it with: npm run emulators"
+curl -s --max-time 3 "$FN/" >/dev/null || abort "Functions emulator is not answering on :5201. Start it with: npm run emulators"
+good "emulators on :8280 and :5201"
 
 # ------------------------------------------------------------------ 1. the user
 step "1. Create a throwaway account"

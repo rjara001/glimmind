@@ -1090,3 +1090,11 @@ Prose explanations MUST follow the table, never replace it.
 ```
 
 If any of these fail, the task is NOT done.
+---
+
+## ❼ REGISTRO ÚNICO DE PUERTOS (local-first)
+
+Antes de levantar servidores o configurar emuladores, consulta `~/.ports-registry.json`.
+Cada proyecto tiene un `offset` de 100 y puertos asignados (`firebase = base + offset`).
+No inventes puertos: lee el registro y respeta el rango de ESTE proyecto.
+Auditoría rápida en terminal: `ports` (tabla + puertos escuchando) y `ports-audit` (colisiones).

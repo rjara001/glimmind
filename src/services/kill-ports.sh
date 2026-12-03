@@ -3,7 +3,7 @@
 echo "Liberando puertos de Firebase Emulators..."
 echo
 
-for port in 3000 4000 4400 4500 5001 8080 8081 9099 9150; do
+for port in 3001 4200 5201 8280 9299; do
     echo -n "Puerto $port: "
     # Busca todos los PIDs que usan el puerto
     pids=$(netstat -ano | grep ":$port " | awk '{print $5}' | sort | uniq)
