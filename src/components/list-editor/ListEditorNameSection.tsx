@@ -16,12 +16,12 @@ export const ListEditorNameSection: React.FC<ListEditorNameSectionProps> = ({
   hasName,
 }) => {
   return (
-    <div className="px-6 py-5 border-b border-slate-100">
+    <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100">
       <div className="text-[0.65rem] font-semibold text-[#64748b] uppercase tracking-[0.06em] mb-1.5">
         📚 EDITANDO MAZO
       </div>
       <div
-        className={`flex items-center gap-2 rounded-2xl px-4 py-1 transition ${
+        className={`flex items-center gap-2 rounded-2xl px-3 sm:px-4 py-1 transition ${
           hasName
             ? "border border-[#e2e8f0] bg-white"
             : nameError
@@ -36,9 +36,9 @@ export const ListEditorNameSection: React.FC<ListEditorNameSectionProps> = ({
           onChange={(e) => onRename(e.target.value)}
           onBlur={onRenameBlur}
           placeholder="Escribe un nombre para tu mazo..."
-          className="flex-1 bg-transparent text-[1.3rem] font-semibold text-[#0b1a26] py-2.5 outline-none placeholder:text-[#94a3b8] placeholder:font-normal"
+          className="flex-1 min-w-0 bg-transparent text-lg sm:text-[1.3rem] font-semibold text-[#0b1a26] py-2 sm:py-2.5 outline-none placeholder:text-[#94a3b8] placeholder:font-normal"
         />
-        <span className="text-base text-[#94a3b8] opacity-0 hover:opacity-100 transition">
+        <span className="text-base text-[#94a3b8] opacity-60 sm:opacity-0 sm:hover:opacity-100 transition shrink-0">
           ✏️
         </span>
       </div>

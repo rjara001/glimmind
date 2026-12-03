@@ -53,8 +53,8 @@ describe('FeedbackWidget', () => {
     const script = document.getElementById('glimmind-feedback-widget') as HTMLScriptElement;
     expect(script).not.toBeNull();
     expect(script.src).toBe('https://myfeedin.com/widget.js');
-    expect(script.getAttribute('data-tenant')).toBe('tenant_randus');
-    expect(script.getAttribute('data-project')).toBe('Tr3zskqgT2MchZXwwkP9');
+    expect(script.getAttribute('data-tenant')).toBe('REDACTED');
+    expect(script.getAttribute('data-project')).toBe('REDACTED');
     expect(script.getAttribute('data-position')).toBe('bottom-left');
     expect(script.getAttribute('data-color')).toBe('#2563eb');
     expect(script.hasAttribute('data-user-email')).toBe(false);
@@ -74,8 +74,8 @@ describe('FeedbackWidget', () => {
 
     const script = document.getElementById('glimmind-feedback-widget') as HTMLScriptElement;
     expect(script).not.toBeNull();
-    expect(script.getAttribute('data-tenant')).toBe('tenant_randus');
-    expect(script.getAttribute('data-project')).toBe('Tr3zskqgT2MchZXwwkP9');
+    expect(script.getAttribute('data-tenant')).toBe('REDACTED');
+    expect(script.getAttribute('data-project')).toBe('REDACTED');
     expect(script.getAttribute('data-user-email')).toBe('test@example.com');
   });
 

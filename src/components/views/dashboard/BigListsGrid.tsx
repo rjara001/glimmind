@@ -23,9 +23,9 @@ export function BigListsGrid({
   if (lists.length === 0) return null;
 
   return (
-    <div className="mb-8">
-      <h3 className="text-lg font-bold text-gray-900 mb-4">{t("listas_en_digestion", "Listas en digestión")}</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="mb-6 sm:mb-8">
+      <h3 className="text-lg font-bold text-gray-900 mb-3 sm:mb-4">{t("listas_en_digestion", "Listas en digestión")}</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         {lists.map((list) => {
           const active = (list.associations || []).filter((a) => !a.isArchived);
           const breakdown = computeStateBreakdown(active);

@@ -294,12 +294,12 @@ export const GameView: React.FC<GameViewProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col min-h-[calc(100vh-80px)]">
+    <div className="max-w-6xl mx-auto px-1 sm:px-4 py-2 sm:py-4 flex flex-col min-h-[calc(100dvh-76px)]">
       <div className="sm:hidden">
         <div
           className="transition-all duration-300 ease-out overflow-hidden"
           style={{
-            maxHeight: immersive.isVisible ? "200px" : "0px",
+            maxHeight: immersive.isVisible ? "260px" : "0px",
             opacity: immersive.isVisible ? 1 : 0,
             marginBottom: immersive.isVisible ? "12px" : "0px",
           }}
@@ -330,7 +330,7 @@ export const GameView: React.FC<GameViewProps> = ({
       {state.isVoiceActive &&
         useGameStore.getState().settings.audioRecordingEnabled &&
         isPremium && <RecordingWarningBanner />}
-      <div ref={countersRef} className={`flex flex-col lg:flex-row gap-6 items-start relative ${immersive.isVisible ? "mt-2" : ""}`}>
+      <div ref={countersRef} className={`flex flex-col lg:flex-row gap-4 lg:gap-6 items-start relative ${immersive.isVisible ? "mt-2" : ""}`}>
         <div className="flex-1 w-full flex flex-col items-center">
           <div ref={questionCardRef} className="w-full">
             <CardStage

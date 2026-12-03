@@ -4,8 +4,8 @@ import { GUEST_UID } from '../constants/app';
 import type { MyfeedinWindow } from '../types/feedback-widget';
 
 const WIDGET_SRC = 'https://myfeedin.com/widget.js';
-const TENANT_ID = 'tenant_randus';
-const PROJECT_ID = 'Tr3zskqgT2MchZXwwkP9';
+const TENANT_ID = 'REDACTED';
+const PROJECT_ID = 'REDACTED';
 const WIDGET_POSITION = 'bottom-left';
 const WIDGET_COLOR = '#2563eb';
 const SCRIPT_ID = 'glimmind-feedback-widget';

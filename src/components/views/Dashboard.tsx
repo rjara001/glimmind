@@ -118,7 +118,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   if (listsPhase === "loading" && isFirstTime && !isCreating) {
     return (
-      <div className="max-w-5xl mx-auto p-6">
+      <div className="max-w-5xl mx-auto p-1 sm:p-4 md:p-6">
         <div role="status" className="flex flex-col items-center justify-center py-24 gap-3">
           <svg
             className="animate-spin h-8 w-8 text-indigo-600"
@@ -137,7 +137,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   if (listsPhase === "error" && isFirstTime && !isCreating) {
     return (
-      <div className="max-w-5xl mx-auto p-6">
+      <div className="max-w-5xl mx-auto p-1 sm:p-4 md:p-6">
         <div role="alert" className="flex flex-col items-center justify-center py-24 gap-3">
           <span className="text-sm font-medium text-red-700">{t("no_se_pudieron_actualizar_tus_mazos", "No se pudieron actualizar tus mazos")}</span>
           <p className="text-xs text-gray-500">
@@ -157,7 +157,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   if (isFirstTime && !isCreating) {
     return (
-      <div className="max-w-5xl mx-auto p-6">
+      <div className="max-w-5xl mx-auto p-1 sm:p-4 md:p-6">
         <DeckStoreOnboarding
           onAddDeck={handleOnboardingAddDeck}
           onCreateCustom={handleOnboardingCreateCustom}
@@ -169,7 +169,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   if (showDeckStore) {
     return (
-      <div className="max-w-5xl mx-auto p-6">
+      <div className="max-w-5xl mx-auto p-1 sm:p-4 md:p-6">
         <div className="flex items-center gap-4 mb-6">
           <button
             onClick={handleCloseDeckStore}
@@ -188,11 +188,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
   }
 
   return (
-    <div className="max-w-5xl mx-auto p-6">
+    <div className="max-w-5xl mx-auto p-1 sm:p-4 md:p-6">
       <DashboardProgressHero stats={stats} />
 
       {progress && (
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <GoalWidget progress={progress} onSetTarget={setGoalTarget} />
         </div>
       )}

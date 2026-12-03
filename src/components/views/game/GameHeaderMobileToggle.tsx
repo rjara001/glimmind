@@ -23,11 +23,11 @@ export function GameHeaderMobileToggle({
               immersive.toggle();
             }
           }}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-xl border border-slate-100 shadow-sm active:bg-slate-50 transition-colors"
+          className="flex items-center gap-1.5 min-h-[40px] min-w-0 max-w-[calc(100%-64px)] px-3 py-1.5 bg-white rounded-xl border border-slate-100 shadow-sm active:bg-slate-50 transition-colors"
         >
-          <span className="text-xs font-bold text-slate-500 truncate max-w-[180px]">{list.name}</span>
+          <span className="text-xs font-bold text-slate-600 truncate">{list.name}</span>
           <svg
-            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${immersive.isVisible ? "rotate-180" : ""}`}
+            className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 ${immersive.isVisible ? "rotate-180" : ""}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -38,7 +38,7 @@ export function GameHeaderMobileToggle({
       )}
       <button
         onClick={onToggleVoice}
-        className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[10px] font-bold transition-all ${
+        className={`flex items-center justify-center gap-1 min-h-[40px] min-w-[40px] px-2.5 py-1.5 rounded-xl text-[10px] font-bold shrink-0 transition-all ${
           isVoiceActive
             ? "bg-indigo-600 text-white shadow-sm"
             : "bg-white text-slate-500 border border-slate-100"

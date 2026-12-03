@@ -33,8 +33,8 @@ export const ListEditorFooter: React.FC<ListEditorFooterProps> = ({
   };
 
   return (
-    <div className="sticky bottom-0 bg-white border-t border-slate-100 px-6 py-3.5 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] flex justify-between items-center gap-3">
-      <div className="text-[0.8rem] text-[#64748b]">
+    <div className="sticky bottom-0 bg-white border-t border-slate-100 px-4 sm:px-6 py-3 sm:py-3.5 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] flex justify-between items-center gap-3">
+      <div className="text-[0.8rem] text-[#64748b] tabular-nums">
         📊{" "}
         <span className="font-bold text-[#0b1a26] text-base">
           {totalCards}
@@ -45,7 +45,7 @@ export const ListEditorFooter: React.FC<ListEditorFooterProps> = ({
         type="button"
         onClick={handleSaveClick}
         disabled={isLoading || !hasName}
-        className={`flex items-center gap-1.5 px-6 py-2.5 rounded-full font-semibold text-[0.8rem] transition shadow-md ${
+        className={`min-h-[44px] flex items-center gap-1.5 px-5 sm:px-6 py-2.5 rounded-full font-semibold text-[0.8rem] transition shadow-md ${
           isLoading
             ? "bg-emerald-600 text-white cursor-wait"
             : "bg-indigo-600 text-white hover:bg-indigo-700"

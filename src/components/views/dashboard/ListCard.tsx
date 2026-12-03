@@ -41,14 +41,15 @@ export function ListCard({ list, onPlay, onEdit, onDelete }: ListCardProps) {
 
   return (
     <>
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition group">
-        <div className="flex justify-between items-start mb-4">
-          <span className="bg-indigo-50 text-indigo-600 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition group flex flex-col">
+        <div className="flex justify-between items-start gap-2 mb-3 sm:mb-4">
+          <span className="bg-indigo-50 text-indigo-600 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider min-w-0 truncate">
             {list.concept}
           </span>
           <button
             onClick={handleDeleteClick}
-            className="text-gray-400 hover:text-red-500 transition opacity-0 group-hover:opacity-100"
+            aria-label="Delete list"
+            className="text-gray-400 hover:text-red-500 transition opacity-100 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 min-w-[40px] min-h-[40px] -mr-2 -mt-2 flex items-center justify-center shrink-0 rounded-lg"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -60,33 +61,33 @@ export function ListCard({ list, onPlay, onEdit, onDelete }: ListCardProps) {
             </svg>
           </button>
         </div>
-        <h3 className="text-xl font-bold text-gray-900 mb-1 truncate max-w-[200px]" title={list.name}>{list.name}</h3>
+        <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-1 truncate" title={list.name}>{list.name}</h3>
         <div className="flex items-center gap-2 mb-2">
-          <p className="text-gray-500 text-sm">{activeAssociations.length} pairs</p>
+          <p className="text-gray-500 text-sm tabular-nums">{activeAssociations.length} pairs</p>
         </div>
         <div className="flex items-center gap-2 mb-4">
           <span
-            className={`text-sm font-bold ${isComplete ? "text-emerald-600" : "text-slate-600"}`}
+            className={`text-sm font-bold tabular-nums ${isComplete ? "text-emerald-600" : "text-slate-600"}`}
           >
             {learnedCount} / {totalCount}
           </span>
           <span
-            className={`text-xs font-medium px-2 py-0.5 rounded ${isComplete ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
+            className={`text-xs font-medium px-2 py-0.5 rounded tabular-nums ${isComplete ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
           >
             logro {achievementPercent}%
           </span>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-2.5 sm:gap-3 mt-auto">
           <button
             onClick={() => onPlay(list.id)}
             disabled={!canPlay}
-            className="flex-1 bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition"
+            className="flex-1 min-h-[44px] bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition"
           >
             Study
           </button>
           <button
             onClick={() => onEdit(list.id)}
-            className="px-4 py-2 border border-gray-200 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition"
+            className="min-h-[44px] px-4 py-2 border border-gray-200 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition"
           >
             Edit
           </button>

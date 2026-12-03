@@ -16,7 +16,7 @@ export const ListEditorTagFilter: React.FC<ListEditorTagFilterProps> = ({
   if (tags.length === 0) return null;
 
   return (
-    <div className="px-6 py-2.5 border-b border-slate-100 bg-slate-50/30 flex flex-wrap gap-1.5">
+    <div className="px-4 sm:px-6 py-2.5 border-b border-slate-100 bg-slate-50/30 flex flex-wrap gap-1.5">
       <button
         onClick={() => onFilterChange(null)}
         className={`inline-block px-2.5 py-1 text-[10px] font-bold rounded-full transition ${

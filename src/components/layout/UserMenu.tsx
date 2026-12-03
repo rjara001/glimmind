@@ -55,7 +55,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({ user, onNavigate, onLogout }
     <div className="relative" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 p-0.5 rounded-full hover:ring-2 hover:ring-indigo-200 transition-all"
+        className="flex items-center justify-center min-w-[40px] min-h-[40px] p-1 rounded-full hover:ring-2 hover:ring-indigo-200 transition-all"
         aria-label={t('menu_de_usuario', 'Menú de usuario')}
         aria-expanded={isOpen}
       >
@@ -69,7 +69,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({ user, onNavigate, onLogout }
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-200 py-2 z-50">
+        <div className="absolute right-0 top-full mt-2 w-56 max-w-[calc(100vw-1.5rem)] bg-white rounded-xl shadow-lg border border-slate-200 py-2 z-50">
           <div className="px-4 py-3 border-b border-slate-100">
             <p className="text-sm font-bold text-slate-900 truncate">{user.displayName || t('invitado', 'Invitado')}</p>
             {user.email && (

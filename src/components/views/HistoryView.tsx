@@ -112,12 +112,12 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onBack, onGoToSettings
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <div className="flex items-center gap-4 mb-8">
+    <div className="max-w-3xl mx-auto p-1 sm:p-4 md:p-6">
+      <div className="flex items-center gap-4 mb-6 sm:mb-8">
         <button
           onClick={onBack}
           aria-label="Volver"
-          className="text-gray-400 hover:text-indigo-600 transition p-2 hover:bg-white rounded-full"
+          className="text-gray-400 hover:text-indigo-600 transition p-2 hover:bg-white rounded-full min-w-[40px] min-h-[40px] flex items-center justify-center"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -135,7 +135,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onBack, onGoToSettings
           <p className="text-gray-500 mt-2">Activa el registro de historial en Configuración para empezar a registrar la actividad de tus tarjetas.</p>
           <button
             onClick={onGoToSettings}
-            className="mt-6 px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
+            className="mt-6 px-4 py-2.5 min-h-[44px] bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
           >
             Ir a Configuración
           </button>
@@ -187,8 +187,8 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onBack, onGoToSettings
                   <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3 capitalize">{group.label}</h3>
                   <div className="space-y-2">
                     {group.events.map((event) => (
-                      <div key={event.id} className="bg-white rounded-xl border border-slate-100 shadow-sm p-4 flex items-start gap-3">
-                        <span className={`text-xs font-bold px-2 py-1 rounded-full flex-shrink-0 ${TYPE_COLORS[event.type]}`}>
+                      <div key={event.id} className="bg-white rounded-xl border border-slate-100 shadow-sm p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3">
+                        <span className={`self-start text-xs font-bold px-2 py-1 rounded-full flex-shrink-0 ${TYPE_COLORS[event.type]}`}>
                           {TYPE_LABELS[event.type]}
                         </span>
                         <div className="flex-1 min-w-0">
@@ -208,7 +208,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onBack, onGoToSettings
               <button
                 onClick={handleLoadMore}
                 disabled={loading}
-                className="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition shadow-sm disabled:opacity-50 disabled:cursor-wait"
+                className="bg-indigo-600 text-white px-6 py-2.5 min-h-[44px] rounded-lg font-semibold hover:bg-indigo-700 transition shadow-sm disabled:opacity-50 disabled:cursor-wait"
               >
                 {loading ? 'Cargando...' : 'Cargar más'}
               </button>

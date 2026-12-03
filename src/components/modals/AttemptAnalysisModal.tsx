@@ -115,23 +115,23 @@ export const AttemptAnalysisModal: React.FC<AttemptAnalysisModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[200] flex items-center justify-center p-4"
+      className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 sm:p-4"
       onClick={handleClose}
     >
       <div
-        className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300"
+        className="bg-white w-full max-w-2xl rounded-3xl sm:rounded-[2.5rem] shadow-2xl overflow-hidden max-h-[90dvh] flex flex-col animate-in zoom-in-95 duration-300"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 bg-indigo-600 text-white flex items-center justify-between">
+        <div className="p-4 sm:p-6 bg-indigo-600 text-white flex items-center justify-between shrink-0">
           <div>
-            <h2 className="text-xl font-black">¿Por qué {attempt.similarity}%?</h2>
+            <h2 className="text-lg sm:text-xl font-black">¿Por qué {attempt.similarity}%?</h2>
             <p className="text-indigo-100 text-xs font-medium mt-1">
               Análisis de similitud · Umbral: {Math.round(threshold)}%
             </p>
           </div>
           <button
             onClick={handleClose}
-            className="p-2 hover:bg-white/20 rounded-xl transition"
+            className="p-2 hover:bg-white/20 rounded-xl transition min-w-[40px] min-h-[40px] flex items-center justify-center"
             aria-label="Cerrar"
           >
             <svg
@@ -146,7 +146,7 @@ export const AttemptAnalysisModal: React.FC<AttemptAnalysisModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 bg-slate-50 max-h-[70vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 bg-slate-50 flex-1 overflow-y-auto">
           <div className="bg-white rounded-2xl p-4 border border-slate-200 mb-4">
             <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
               📝 Frase completa
@@ -196,25 +196,25 @@ export const AttemptAnalysisModal: React.FC<AttemptAnalysisModalProps> = ({
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-[10px] font-black text-slate-500 uppercase tracking-wider border-b border-slate-200">
-                    <th className="w-8 text-center py-2">#</th>
-                    <th className="text-left py-2 px-3">Tu respuesta</th>
-                    <th className="text-left py-2 px-3">Sistema</th>
-                    <th className="w-40 text-center py-2">Estado</th>
+                    <th className="w-7 text-center py-2">#</th>
+                    <th className="text-left py-2 px-2 sm:px-3">Tu respuesta</th>
+                    <th className="text-left py-2 px-2 sm:px-3">Sistema</th>
+                    <th className="w-auto sm:w-40 text-center py-2">Estado</th>
                   </tr>
                 </thead>
                 <tbody>
                   {alignment.words.map((word, i) => (
                     <React.Fragment key={i}>
                       <tr className="border-b border-slate-100 hover:bg-slate-50">
-                        <td className="w-8 text-center py-2 text-slate-500 font-medium">{word.index}</td>
-                        <td className="py-2 px-3 font-mono text-slate-800">
+                        <td className="w-7 text-center py-2 text-slate-500 font-medium">{word.index}</td>
+                        <td className="py-2 px-2 sm:px-3 font-mono text-slate-800 break-words">
                           {word.userWord || <span className="text-slate-400">—</span>}
                         </td>
-                        <td className="py-2 px-3 font-mono text-slate-800">
+                        <td className="py-2 px-2 sm:px-3 font-mono text-slate-800 break-words">
                           {word.systemWord || <span className="text-slate-400">—</span>}
                         </td>
-                        <td className="py-2 px-3 text-center">
-                          <div className="flex items-center justify-center gap-2">
+                        <td className="py-2 px-2 sm:px-3 text-center">
+                          <div className="flex items-center justify-center gap-1.5 sm:gap-2">
                             <span
                               className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-black ${
                                 word.status === 'correct'
@@ -231,7 +231,7 @@ export const AttemptAnalysisModal: React.FC<AttemptAnalysisModalProps> = ({
                             {word.status !== 'correct' && (
                               <button
                                 onClick={() => setExpandedIndex(expandedIndex === i ? null : i)}
-                                className="text-slate-400 hover:text-slate-600 transition font-mono text-xs"
+                                className="text-slate-400 hover:text-slate-600 transition font-mono text-xs min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-lg"
                                 aria-label={expandedIndex === i ? 'Contraer' : 'Expandir'}
                               >
                                 {expandedIndex === i ? '▲' : '▼'}
@@ -385,7 +385,7 @@ export const AttemptAnalysisModal: React.FC<AttemptAnalysisModalProps> = ({
                 </p>
                 <button
                   onClick={handleStartFix}
-                  className="w-full bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 transition active:scale-95"
+                  className="w-full min-h-[44px] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 transition active:scale-95"
                 >
                   Corregir respuesta esperada
                 </button>
@@ -399,20 +399,20 @@ export const AttemptAnalysisModal: React.FC<AttemptAnalysisModalProps> = ({
                   type="text"
                   value={fixedValue}
                   onChange={(e) => setFixedValue(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3 text-base font-medium text-slate-800 focus:ring-4 focus:ring-indigo-100 outline-none transition mb-3"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 text-base font-medium text-slate-800 focus:ring-4 focus:ring-indigo-100 outline-none transition mb-3"
                   autoFocus
                 />
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <button
                     onClick={handleSubmitFix}
                     disabled={isSubmitting || !fixedValue.trim()}
-                    className="flex-1 bg-emerald-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-emerald-700 transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 min-h-[44px] bg-emerald-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-emerald-700 transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? 'Guardando...' : 'Guardar corrección'}
                   </button>
                   <button
                     onClick={() => setIsFixing(false)}
-                    className="px-4 py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition"
+                    className="min-h-[44px] px-4 py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition"
                   >
                     Cancelar
                   </button>

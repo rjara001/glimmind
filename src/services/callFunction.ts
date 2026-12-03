@@ -2,7 +2,7 @@ import { auth, isUsingEmulators } from '../firebase';
 import { SYNC_CONFIG } from '../constants/syncConfig';
 
 const env = (import.meta as unknown as { env: Record<string, string | undefined> }).env ?? {};
-const PROJECT_ID = env.VITE_FIREBASE_PROJECT_ID || 'fladycard-22a3e';
+const PROJECT_ID = env.VITE_FIREBASE_PROJECT_ID || 'REDACTED';
 const PROD_FUNCTIONS_BASE = `https://us-central1-${PROJECT_ID}.cloudfunctions.net`;
 const EMULATOR_FUNCTIONS_BASE = isUsingEmulators ? '/functions' : `http://localhost:5001/${PROJECT_ID}/us-central1`;
 
@@ -10,12 +10,12 @@ const FUNCTIONS_BASE = env.VITE_FUNCTIONS_BASE
   || (isUsingEmulators ? EMULATOR_FUNCTIONS_BASE : PROD_FUNCTIONS_BASE);
 
 const SECOND_GEN_FUNCTIONS: Record<string, string | undefined> = {
-  synthesizeSpeech: isUsingEmulators ? undefined : 'https://us-central1-fladycard-22a3e.cloudfunctions.net',
+  synthesizeSpeech: isUsingEmulators ? undefined : PROD_FUNCTIONS_BASE,
 };
 
-// ⚠️ Desactivamos USE_CLEAN_URLS por defecto a menos que esté configurado explícitamente,
-// para asegurar que las llamadas vayan a la URL real de Cloud Functions si no hay proxy.
-const USE_CLEAN_URLS = env.VITE_USE_CLEAN_URLS !== 'false'; 
+// Disable clean /api/* URLs by default unless explicitly enabled, so calls hit
+// Cloud Functions directly when no Hosting rewrite proxy is present (e.g. preview).
+const USE_CLEAN_URLS = env.VITE_USE_CLEAN_URLS === 'true'; 
 
 async function getToken(forceRefresh = false): Promise<string | null> {
   const currentUser = auth.currentUser;

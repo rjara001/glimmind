@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_LANGUAGES } from '../../constants/app';
 
@@ -102,7 +101,7 @@ export const LandingLanguageSelector: React.FC = () => {
   return (
     <div className="lang-switcher-container">
       {toggle}
-      {createPortal(dropdown, document.body)}
+      {dropdown}
     </div>
   );
 };

@@ -140,11 +140,11 @@ const DetailDrawer: React.FC<DetailDrawerProps> = ({
         role="dialog"
         aria-label="Card detail"
       >
-        <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
+        <div className="sticky top-0 bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between z-10">
           <h3 className="text-base font-bold text-slate-800">Detalle de tarjeta</h3>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 transition p-1"
+            className="text-slate-400 hover:text-slate-700 transition min-w-[40px] min-h-[40px] flex items-center justify-center p-1 rounded-lg"
             aria-label="Close detail"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -153,7 +153,7 @@ const DetailDrawer: React.FC<DetailDrawerProps> = ({
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-5">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-5">
           <div>
             <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
               {termHeader || 'Value 1'}
@@ -226,7 +226,7 @@ const DetailDrawer: React.FC<DetailDrawerProps> = ({
                 onBlurRow?.();
                 onClose();
               }}
-              className="w-full bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest rounded-xl px-4 py-2.5 hover:bg-indigo-700 transition"
+              className="w-full min-h-[44px] bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest rounded-xl px-4 py-2.5 hover:bg-indigo-700 transition"
             >
               Guardar y cerrar
             </button>
@@ -236,9 +236,6 @@ const DetailDrawer: React.FC<DetailDrawerProps> = ({
     </div>
   );
 };
-
-const ACTIVE_COL_WIDTH = '40px';
-const ACTION_COL_WIDTH = '60px';
 
 export const AssociationTable: React.FC<AssociationTableProps> = ({
   associations,
@@ -273,32 +270,85 @@ export const AssociationTable: React.FC<AssociationTableProps> = ({
     onBlurRow?.();
   };
 
-  const headerColumns = [
-    ...(selectable ? [ACTIVE_COL_WIDTH] : []),
-    ACTIVE_COL_WIDTH,
-    '1fr',
-    '1fr',
-    'auto',
-    ACTION_COL_WIDTH,
-  ].join(' ');
-
-  const rowColumns = [
-    ...(selectable ? [ACTIVE_COL_WIDTH] : []),
-    ACTIVE_COL_WIDTH,
-    '1fr',
-    '1fr',
-    'auto',
-    ACTION_COL_WIDTH,
-  ].join(' ');
-
-  const headerStyle = { gridTemplateColumns: headerColumns } as React.CSSProperties;
-  const rowStyle = { gridTemplateColumns: rowColumns } as React.CSSProperties;
-
   return (
     <>
       <style>{`
-        .grid-two {
+        .assoc-grid-header {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+        }
+        .assoc-grid-row {
           display: grid;
+          grid-template-columns: 36px minmax(0, 1fr) auto;
+          align-items: center;
+        }
+        .assoc-grid-row.assoc-selectable {
+          grid-template-columns: 36px 36px minmax(0, 1fr) auto;
+        }
+        .assoc-cell-check {
+          grid-row: 1;
+          grid-column: 1;
+        }
+        .assoc-cell-expand {
+          grid-row: 1;
+          grid-column: 1;
+        }
+        .assoc-grid-row.assoc-selectable .assoc-cell-expand {
+          grid-column: 2;
+        }
+        .assoc-cell-term {
+          grid-row: 1;
+          grid-column: 2;
+          min-width: 0;
+        }
+        .assoc-grid-row.assoc-selectable .assoc-cell-term {
+          grid-column: 3;
+        }
+        .assoc-cell-action {
+          grid-row: 1;
+          grid-column: 3;
+        }
+        .assoc-grid-row.assoc-selectable .assoc-cell-action {
+          grid-column: 4;
+        }
+        .assoc-cell-def {
+          grid-row: 2;
+          grid-column: 2 / -1;
+          min-width: 0;
+        }
+        @media (min-width: 640px) {
+          .assoc-grid-header,
+          .assoc-grid-row {
+            display: grid;
+            grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 76px;
+            gap: 0;
+          }
+          .assoc-grid-header.assoc-selectable,
+          .assoc-grid-row.assoc-selectable {
+            grid-template-columns: 40px 40px minmax(0, 1fr) minmax(0, 1fr) 76px;
+          }
+          .assoc-cell-check,
+          .assoc-cell-expand,
+          .assoc-cell-term,
+          .assoc-cell-def,
+          .assoc-cell-action,
+          .assoc-grid-row.assoc-selectable .assoc-cell-expand,
+          .assoc-grid-row.assoc-selectable .assoc-cell-term,
+          .assoc-grid-row.assoc-selectable .assoc-cell-action {
+            grid-row: auto;
+            grid-column: auto;
+          }
+        }
+        @media (min-width: 768px) {
+          .assoc-grid-header,
+          .assoc-grid-row {
+            grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.75fr) 76px;
+          }
+          .assoc-grid-header.assoc-selectable,
+          .assoc-grid-row.assoc-selectable {
+            grid-template-columns: 40px 40px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.75fr) 76px;
+          }
         }
         .cell-truncate {
           white-space: nowrap;
@@ -313,15 +363,14 @@ export const AssociationTable: React.FC<AssociationTableProps> = ({
           to { transform: translateX(0); }
         }
       `}</style>
-      <div className={`max-h-[55vh] overflow-auto ${isArchived ? 'border-t' : ''}`}>
-        <div className="min-w-[560px]">
+      <div className={`max-h-[58vh] overflow-y-auto overflow-x-hidden ${isArchived ? 'border-t' : ''}`}>
+        <div className="w-full">
           {/* Header */}
           <div
-            className="grid-two border-b border-slate-200 bg-slate-50 sticky top-0 z-20"
-            style={headerStyle}
+            className={`assoc-grid-header ${selectable ? 'assoc-selectable' : ''} border-b border-slate-200 bg-slate-50 sticky top-0 z-20 px-2 sm:px-0`}
           >
             {selectable && (
-              <div className="px-2 sm:px-3 py-3 sm:py-4 flex items-center" style={{ width: ACTIVE_COL_WIDTH, minWidth: ACTIVE_COL_WIDTH }}>
+              <div className="px-1.5 sm:px-3 py-2.5 sm:py-4 flex items-center justify-center">
                 <input
                   type="checkbox"
                   checked={associations.length > 0 && associations.every(a => selectedIds?.has(a.id))}
@@ -335,11 +384,12 @@ export const AssociationTable: React.FC<AssociationTableProps> = ({
                       }
                     });
                   }}
+                  aria-label="Select all cards"
                   className="h-4 w-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500"
                 />
               </div>
             )}
-            <div className="px-2 sm:px-3 py-3 sm:py-4 flex items-center" style={{ width: ACTIVE_COL_WIDTH, minWidth: ACTIVE_COL_WIDTH }} aria-hidden="true">
+            <div className="hidden sm:flex px-2 sm:px-3 py-3 sm:py-4 items-center justify-center" aria-hidden="true">
               <svg className="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
@@ -347,22 +397,25 @@ export const AssociationTable: React.FC<AssociationTableProps> = ({
             <button
               type="button"
               onClick={() => onSort({ field: 'term', direction: _sort?.field === 'term' && _sort.direction === 'asc' ? 'desc' : 'asc' })}
-              className="px-4 sm:px-6 py-3 sm:py-4 text-left font-semibold text-xs uppercase tracking-wider flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition"
+              className="px-2 sm:px-6 py-2.5 sm:py-4 text-left font-semibold text-xs uppercase tracking-wider flex items-center gap-1.5 sm:gap-2 text-slate-500 hover:text-indigo-600 transition min-w-0 truncate"
             >
               <span>📝</span>
-              <span>{_termHeader || 'Value 1'}</span>
+              <span className="truncate">{_termHeader || 'Value 1'}</span>
               <SortIndicator sort={_sort} field="term" />
             </button>
             <button
               type="button"
               onClick={() => onSort({ field: 'definition', direction: _sort?.field === 'definition' && _sort.direction === 'asc' ? 'desc' : 'asc' })}
-              className="px-4 sm:px-6 py-3 sm:py-4 text-left font-semibold text-xs uppercase tracking-wider flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition"
+              className="px-2 sm:px-6 py-2.5 sm:py-4 text-left font-semibold text-xs uppercase tracking-wider flex items-center gap-1.5 sm:gap-2 text-slate-500 hover:text-indigo-600 transition min-w-0 truncate"
             >
               <span>🌐</span>
-              <span>{_definitionHeader || 'Value 2'}</span>
+              <span className="truncate">{_definitionHeader || 'Value 2'}</span>
               <SortIndicator sort={_sort} field="definition" />
             </button>
-            <div className="px-4 sm:px-6 py-3 sm:py-4 flex items-center" style={{ minWidth: '60px' }}>
+            <div className="hidden md:flex px-4 sm:px-6 py-3 sm:py-4 items-center text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Contexto
+            </div>
+            <div className="hidden sm:flex px-2 sm:px-4 py-3 sm:py-4 items-center justify-center text-xs font-semibold uppercase tracking-wider text-slate-400">
               {isArchived ? 'Acción' : ''}
             </div>
           </div>
@@ -373,11 +426,10 @@ export const AssociationTable: React.FC<AssociationTableProps> = ({
             return (
               <div
                 key={assoc.id}
-                className={`group grid-two border-b border-slate-50 hover:bg-slate-50/80 transition-colors ${isExpanded ? 'bg-indigo-50/40' : ''}`}
-                style={rowStyle}
+                className={`group assoc-grid-row ${selectable ? 'assoc-selectable' : ''} border-b border-slate-100 hover:bg-slate-50/80 transition-colors px-2 py-2 sm:p-0 ${isExpanded ? 'bg-indigo-50/40' : ''}`}
               >
                 {selectable && (
-                  <div className="px-2 sm:px-3 py-2 sm:py-4 flex items-center" style={{ width: ACTIVE_COL_WIDTH, minWidth: ACTIVE_COL_WIDTH }}>
+                  <div className="assoc-cell-check px-1.5 sm:px-3 py-1 sm:py-4 flex items-center justify-center">
                     <input
                       type="checkbox"
                       checked={selectedIds?.has(assoc.id) || false}
@@ -386,10 +438,10 @@ export const AssociationTable: React.FC<AssociationTableProps> = ({
                     />
                   </div>
                 )}
-                <div className="px-2 sm:px-3 py-2 sm:py-4 flex items-center" style={{ width: ACTIVE_COL_WIDTH, minWidth: ACTIVE_COL_WIDTH }}>
+                <div className="assoc-cell-expand px-1 sm:px-3 py-1 sm:py-4 flex items-center justify-center">
                   <button
                     onClick={() => setExpandedId(isExpanded ? null : assoc.id)}
-                    className={`text-slate-400 hover:text-indigo-600 transition p-0.5 ${isExpanded ? 'text-indigo-600' : ''}`}
+                    className={`text-slate-400 hover:text-indigo-600 transition min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg ${isExpanded ? 'text-indigo-600' : ''}`}
                     aria-label={isExpanded ? 'Collapse detail' : 'Expand detail'}
                     aria-expanded={isExpanded}
                   >
@@ -398,46 +450,50 @@ export const AssociationTable: React.FC<AssociationTableProps> = ({
                     </svg>
                   </button>
                 </div>
-                <div className="px-4 sm:px-6 py-2 sm:py-4 flex items-center">
+                <div className="assoc-cell-term px-2 sm:px-6 py-1 sm:py-4 flex items-center">
                   <input
                     type="text"
                     value={assoc.term}
                     onBlur={handleBlurRow}
                     onChange={(e) => onUpdateField(assoc.id, 'term', e.target.value)}
-                    className="w-full bg-transparent border-none focus:ring-0 font-bold text-slate-900 placeholder-slate-300 disabled:opacity-60"
+                    className="w-full bg-transparent border-none focus:ring-0 font-bold text-slate-900 placeholder-slate-300 disabled:opacity-60 text-sm sm:text-base"
                     placeholder="Enter term..."
                     disabled={isArchived}
                   />
                 </div>
-                <div className="px-4 sm:px-6 py-2 sm:py-4 flex items-center cell-truncate">
+                <div className="assoc-cell-def px-2 sm:px-6 py-1 sm:py-4 flex items-center cell-truncate">
                   <input
                     type="text"
                     value={joinDefinitions(assoc.definition)}
                     onBlur={handleBlurRow}
                     onChange={(e) => onUpdateField(assoc.id, 'definition', e.target.value)}
-                    className="w-full bg-transparent border-none focus:ring-0 text-indigo-600 placeholder-slate-300 disabled:opacity-60"
+                    className="w-full bg-slate-50/70 sm:bg-transparent rounded-lg sm:rounded-none px-2.5 py-1.5 sm:p-0 border-none focus:ring-0 text-indigo-600 placeholder-slate-300 disabled:opacity-60 text-sm sm:text-base"
                     placeholder="Enter definition..."
                     disabled={isArchived}
                   />
                 </div>
-                <div className="px-4 sm:px-6 py-2 sm:py-4 flex items-center cell-truncate hidden md:table-cell">
+                <div className="assoc-cell-context px-4 sm:px-6 py-2 sm:py-4 hidden md:flex items-center cell-truncate">
                   <input
                     type="text"
                     value={assoc.context || ''}
                     onBlur={handleBlurRow}
                     onChange={(e) => onUpdateField(assoc.id, 'context', e.target.value)}
-                    className="w-full bg-transparent border-none text-slate-500 placeholder-slate-300 disabled:opacity-60"
+                    className="w-full bg-transparent border-none text-slate-500 placeholder-slate-300 disabled:opacity-60 text-sm"
                     readOnly
                     placeholder="Contexto..."
                   />
                 </div>
-                <div className="px-2 sm:px-3 py-2 sm:py-4 flex items-center justify-center" style={{ minWidth: '60px' }}>
+                <div className="assoc-cell-action px-1 sm:px-3 py-1 sm:py-4 flex items-center justify-center">
                   {isArchived ? (
-                    <button onClick={() => onRestoreRow?.(assoc.id)} className="text-indigo-500 hover:text-indigo-700 font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all">
+                    <button onClick={() => onRestoreRow?.(assoc.id)} className="text-indigo-500 hover:text-indigo-700 font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all min-h-[36px] px-2">
                       Restaurar
                     </button>
                   ) : (
-                    <button onClick={() => onRemoveRow(assoc.id)} className="text-slate-300 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all p-1" aria-label="Delete row">
+                    <button
+                      onClick={() => onRemoveRow(assoc.id)}
+                      className="text-slate-400 hover:text-rose-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg"
+                      aria-label="Delete row"
+                    >
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                       </svg>

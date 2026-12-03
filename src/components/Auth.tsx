@@ -64,19 +64,19 @@ export const Auth: React.FC<AuthProps> = ({ onLoginDev }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-6 relative overflow-hidden">
+    <div className="min-h-[100dvh] flex items-center justify-center px-3 py-6 sm:px-6 relative overflow-hidden">
       <div className="fixed inset-0 pointer-events-none" style={{
         background: 'radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 40%), radial-gradient(circle at 80% 80%, rgba(219, 39, 119, 0.05) 0%, transparent 40%)'
       }} />
 
       {/* Top right language switcher */}
-      <div className="absolute top-4 right-4 z-20">
+      <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20">
         <LanguageSelector variant="compact" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[420px]">
-        <div className="text-center mb-8">
-          <div className="w-[130px] h-[130px] mx-auto mb-4 flex items-center justify-center">
+      <div className="relative z-10 w-full max-w-[420px] pt-8 sm:pt-0">
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="w-24 h-24 sm:w-[130px] sm:h-[130px] mx-auto mb-3 sm:mb-4 flex items-center justify-center">
             <svg viewBox="0 0 100 100" className="w-full h-full">
               <defs>
                 <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -88,17 +88,17 @@ export const Auth: React.FC<AuthProps> = ({ onLoginDev }) => {
               <text x="50" y="68" textAnchor="middle" fill="white" fontSize="52" fontWeight="800" fontFamily="Inter, -apple-system, sans-serif">G</text>
             </svg>
           </div>
-          <h1 className="text-[1.9rem] font-extrabold tracking-tight text-slate-900 mb-1.5">Glimmind</h1>
-          <p className="text-[0.85rem] text-slate-500 font-medium">
+          <h1 className="text-2xl sm:text-[1.9rem] font-extrabold tracking-tight text-slate-900 mb-1.5">Glimmind</h1>
+          <p className="text-xs sm:text-[0.85rem] text-slate-500 font-medium">
             {t('recuerda_lo_que_aprendes_no_solo_lo_practi', 'Recuerda lo que aprendes, no solo lo practicas.')}
           </p>
         </div>
 
-        <div className="bg-white rounded-[20px] p-8 border border-slate-200 shadow-xl shadow-slate-900/5">
+        <div className="bg-white rounded-[20px] p-5 sm:p-8 border border-slate-200 shadow-xl shadow-slate-900/5">
           <h2 className="text-[1.05rem] font-bold text-slate-900 text-center mb-1">
             {t('empezar', 'Empezar')}
           </h2>
-          <p className="text-[0.8rem] text-slate-500 text-center mb-7">
+          <p className="text-[0.8rem] text-slate-500 text-center mb-5 sm:mb-7">
             {t('elige_como_quieres_entrar', 'Elige cómo quieres entrar')}
           </p>
 

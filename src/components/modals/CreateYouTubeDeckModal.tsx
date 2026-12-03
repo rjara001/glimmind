@@ -207,11 +207,11 @@ export const CreateYouTubeDeckModal: React.FC<CreateYouTubeDeckModalProps> = ({ 
   const quotaBarColor = quotaMessage?.type === 'exhausted' ? 'bg-red-500' : 'bg-indigo-500';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-4 sm:p-6 max-h-[90dvh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-gray-900">Crear baraja desde YouTube</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600" aria-label="Cerrar">
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900">Crear baraja desde YouTube</h2>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg" aria-label="Cerrar">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -343,7 +343,7 @@ export const CreateYouTubeDeckModal: React.FC<CreateYouTubeDeckModalProps> = ({ 
 
                 <div>
                   <span className="block text-sm font-semibold text-gray-700 mb-2">Perfil de foco</span>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {LEVEL_OPTIONS.map((option) => (
                       <button
                         key={option.value}
@@ -393,18 +393,18 @@ export const CreateYouTubeDeckModal: React.FC<CreateYouTubeDeckModalProps> = ({ 
             <p className="text-xs text-gray-400 flex items-center gap-1">
               <span>ℹ️</span> Procesa automáticamente hasta los primeros 60 minutos del vídeo.
             </p>
-            <div className="flex gap-2">
+            <div className="w-full sm:w-auto flex gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-sm text-gray-700 hover:text-gray-900"
+                className="flex-1 sm:flex-none min-h-[44px] px-4 py-2 text-sm text-gray-700 hover:text-gray-900 rounded-lg border border-gray-200 sm:border-transparent"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition"
+                className="flex-1 sm:flex-none min-h-[44px] px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition"
               >
                 {isLoading ? 'Procesando...' : 'Analizar vídeo'}
               </button>

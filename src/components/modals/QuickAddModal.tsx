@@ -111,21 +111,21 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({ lists, onAdd, onCr
   const maxScore = recommendations.length > 0 ? recommendations[0].score : 1;
 
   return (
-    <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
-        <div className="p-8 bg-indigo-600 text-white">
-          <div className="flex items-center gap-4 mb-2">
-            <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
-              <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+    <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white w-full max-w-2xl rounded-3xl sm:rounded-[2.5rem] shadow-2xl overflow-hidden max-h-[90dvh] flex flex-col animate-in zoom-in-95 duration-300">
+        <div className="p-5 sm:p-8 bg-indigo-600 text-white shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 mb-1.5 sm:mb-2">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0">
+              <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
               </svg>
             </div>
-            <h2 className="text-2xl font-black">Agregar Valor</h2>
+            <h2 className="text-xl sm:text-2xl font-black">Agregar Valor</h2>
           </div>
-          <p className="text-indigo-100 font-medium">Busca si ya existe o crea un nuevo valor en la mejor lista.</p>
+          <p className="text-indigo-100 text-sm sm:text-base font-medium">Busca si ya existe o crea un nuevo valor en la mejor lista.</p>
         </div>
 
-        <div className="p-8 max-h-[60vh] overflow-y-auto bg-slate-50" style={{ scrollbarWidth: 'none' }}>
+        <div className="p-5 sm:p-8 flex-1 overflow-y-auto bg-slate-50" style={{ scrollbarWidth: 'none' }}>
           {!isCreating ? (
             <div>
               <label htmlFor="quick-add-search" className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 block">Buscar valor</label>
@@ -165,13 +165,13 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({ lists, onAdd, onCr
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={handleStartCreating}
-                  className="flex-[2] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 transition active:scale-95"
+                  className="flex-[2] min-h-[44px] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 transition active:scale-95"
                 >
                   No lo encuentro, crear nuevo
                 </button>
                 <button
                   onClick={onClose}
-                  className="flex-1 py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition"
+                  className="flex-1 min-h-[44px] py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition"
                 >
                   Cancelar
                 </button>
@@ -265,13 +265,13 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({ lists, onAdd, onCr
                     <button
                       onClick={handleSubmit}
                       disabled={!newTerm.trim() || !newDefinition.trim() || !selectedListId}
-                      className="flex-[2] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 disabled:bg-slate-300 disabled:shadow-none transition active:scale-95"
+                      className="flex-[2] min-h-[44px] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 disabled:bg-slate-300 disabled:shadow-none transition active:scale-95"
                     >
                       Agregar valor
                     </button>
                     <button
                       onClick={onClose}
-                      className="flex-1 py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition"
+                      className="flex-1 min-h-[44px] py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition"
                     >
                       Cancelar
                     </button>
@@ -309,14 +309,14 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({ lists, onAdd, onCr
                     <button
                       onClick={handleCreateListAndAdd}
                       disabled={!newListName.trim() || isCreatingListLoading}
-                      className="flex-[2] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 disabled:bg-slate-300 disabled:shadow-none transition active:scale-95"
+                      className="flex-[2] min-h-[44px] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 disabled:bg-slate-300 disabled:shadow-none transition active:scale-95"
                     >
                       {isCreatingListLoading ? 'Creando...' : 'Crear lista y agregar valor'}
                     </button>
                     <button
                       onClick={handleCancelCreateList}
                       disabled={isCreatingListLoading}
-                      className="flex-1 py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition disabled:opacity-50"
+                      className="flex-1 min-h-[44px] py-3 text-slate-400 font-black uppercase text-xs tracking-widest hover:text-slate-600 transition disabled:opacity-50"
                     >
                       Cancelar
                     </button>

@@ -174,7 +174,7 @@ export const ListEditor: React.FC<ListEditorProps> = ({
   ]);
 
   return (
-    <div className="max-w-4xl mx-auto p-3 sm:p-6">
+    <div className="max-w-4xl mx-auto p-1 sm:p-4 md:p-6">
       <QuotaAlert status={quotaData.quotaStatus} />
       {state.showValidationScreen && (
         <ValidationScreen
@@ -188,7 +188,7 @@ export const ListEditor: React.FC<ListEditorProps> = ({
         />
       )}
 
-      <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden relative">
+      <div className="bg-white rounded-2xl sm:rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden relative">
         <ListEditorHeader
           onBack={actions.handleBack}
           onBackLabel={onBackLabel}
@@ -274,7 +274,7 @@ export const ListEditor: React.FC<ListEditorProps> = ({
         {state.archivedAssociations.length > 0 && (
           <div className="pt-4 sm:pt-6">
             <div className="px-4 sm:px-8 pb-3 sm:pb-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-slate-800">
                     Tarjetas Archivadas
@@ -287,7 +287,7 @@ export const ListEditor: React.FC<ListEditorProps> = ({
                 {state.selectedArchivedIds.size > 0 && (
                   <button
                     onClick={actions.handleRestoreSelected}
-                    className="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-emerald-700 transition shadow-sm"
+                    className="w-full sm:w-auto min-h-[42px] bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-emerald-700 transition shadow-sm shrink-0"
                   >
                     Restaurar {state.selectedArchivedIds.size} seleccionado
                     {state.selectedArchivedIds.size > 1 ? "s" : ""}

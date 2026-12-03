@@ -7,17 +7,26 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
+    const projectId = process.env.VITE_FIREBASE_PROJECT_ID || env.VITE_FIREBASE_PROJECT_ID || 'fladycard-22a3e';
+    const useEmulators = (process.env.VITE_USE_EMULATORS || env.VITE_USE_EMULATORS) === 'true';
     return {
       root: 'src',
       envDir: '..',
       server: {
-        port: 3001,
+        port: 3000,
         host: '0.0.0.0',
         proxy: {
           '/functions/': {
-            target: 'http://localhost:5201/fladycard-22a3e/us-central1',
+            target: `http://localhost:5201/${projectId}/us-central1`,
             changeOrigin: true,
-            rewrite: (path) => path.replace(/^\/functions\//, '/')
+            rewrite: (p) => p.replace(/^\/functions\//, '/')
+          },
+          '/api/': {
+            target: useEmulators
+              ? `http://localhost:5201/${projectId}/us-central1`
+              : `https://us-central1-${projectId}.cloudfunctions.net`,
+            changeOrigin: true,
+            rewrite: (p) => p.replace(/^\/api\//, '/')
           }
         }
       },

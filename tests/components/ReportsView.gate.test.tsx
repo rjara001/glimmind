@@ -51,9 +51,9 @@ describe('feature flag: reports', () => {
         </MemoryRouter>
       );
 
-      expect(screen.getByText('Panel')).toBeInTheDocument();
-      expect(screen.getByText('Actividad')).toBeInTheDocument();
-      expect(screen.getByText('Ajustes')).toBeInTheDocument();
+      expect(screen.getAllByText('Panel')).toHaveLength(2);
+      expect(screen.getAllByText('Actividad')).toHaveLength(2);
+      expect(screen.getAllByText('Ajustes')).toHaveLength(2);
     });
   });
 

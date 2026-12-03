@@ -66,17 +66,17 @@ export const EditCardModal: React.FC<EditCardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[200] flex items-center justify-center p-4"
+      className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[200] flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Editar tarjeta"
-        className="bg-white w-full max-w-xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300"
+        className="bg-white w-full max-w-xl rounded-3xl sm:rounded-[2.5rem] shadow-2xl overflow-y-auto max-h-[90dvh] animate-in zoom-in-95 duration-300"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 sm:p-8 space-y-4">
+        <div className="p-5 sm:p-8 space-y-4">
           <h2 className="text-sm font-black uppercase tracking-widest text-slate-400">Editar tarjeta</h2>
           <div>
             <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-1">
@@ -105,16 +105,16 @@ export const EditCardModal: React.FC<EditCardModalProps> = ({
               rows={2}
             />
           </div>
-          <div className="flex gap-3 pt-1">
+          <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-1">
             <button
               onClick={handleSave}
-              className="flex-1 bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 transition-all"
+              className="flex-1 min-h-[44px] bg-indigo-600 text-white py-3 rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-indigo-700 transition-all"
             >
               Guardar
             </button>
             <button
               onClick={onClose}
-              className="px-6 bg-white border-2 border-slate-200 text-slate-600 py-3 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-slate-50 transition-all"
+              className="w-full sm:w-auto min-h-[44px] px-6 bg-white border-2 border-slate-200 text-slate-600 py-3 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-slate-50 transition-all"
             >
               Cancelar
             </button>
@@ -122,7 +122,7 @@ export const EditCardModal: React.FC<EditCardModalProps> = ({
           <div className="pt-1 flex justify-center">
             <button
               onClick={onDelete}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-rose-500 hover:text-rose-600 hover:bg-rose-50 transition-all"
+              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-rose-500 hover:text-rose-600 hover:bg-rose-50 transition-all"
               aria-label="Eliminar tarjeta"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

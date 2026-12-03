@@ -22,7 +22,20 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="landing-root">
-      <LandingLanguageSelector />
+      <header className="landing-topbar">
+        <div className="landing-topbar-inner">
+          <a href="#top" className="landing-topbar-brand" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+            <div className="landing-topbar-logo-icon">G</div>
+            <span className="landing-topbar-logo-text">{t('appName')}</span>
+          </a>
+          <div className="landing-topbar-actions">
+            <LandingLanguageSelector />
+            <button type="button" className="landing-login-btn" onClick={onStart}>
+              {t('btn_login')}
+            </button>
+          </div>
+        </div>
+      </header>
       <div className="landing-hero">
         <div className="landing-hero-inner">
           <div className="landing-tag">{t('hero_tag')}</div>

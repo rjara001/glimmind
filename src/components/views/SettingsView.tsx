@@ -171,12 +171,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
   }, [isGuest, isPremium, user, showToast]);
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <div className="flex items-center gap-4 mb-8">
+    <div className="max-w-3xl mx-auto p-1 sm:p-4 md:p-6">
+      <div className="flex items-center gap-4 mb-6 sm:mb-8">
         <button
           onClick={onBack}
           aria-label={t('volver', 'Volver')}
-          className="text-gray-400 hover:text-indigo-600 transition p-2 hover:bg-white rounded-full"
+          className="text-gray-400 hover:text-indigo-600 transition p-2 hover:bg-white rounded-full min-w-[40px] min-h-[40px] flex items-center justify-center"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -189,7 +189,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden mb-4">
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="mb-4">
             <h3 className="font-bold text-gray-900">{t('idioma_ui', 'Idioma de la interfaz')}</h3>
             <p className="text-sm text-gray-500 mt-1">
@@ -201,8 +201,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-        <div className="p-6">
-          <div className="flex items-start justify-between gap-4">
+        <div className="p-4 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
             <div>
               <h3 className="font-bold text-gray-900">{t('premium', 'Premium')}</h3>
               <p className="text-sm text-gray-500 mt-1">
@@ -231,7 +231,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
               <button
                 onClick={handlePremiumClick}
                 disabled={isCheckoutPending}
-                className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold transition hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold transition hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isGuest ? t('inicia_sesion_para_actualizar', 'Iniciá sesión para actualizar') : t('actualizar_a_premium', 'Actualizar a Premium')}
               </button>
@@ -247,7 +247,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden mt-4">
-        <div className="p-6 flex items-start justify-between gap-4">
+        <div className="p-4 sm:p-6 flex items-start justify-between gap-4">
           <div>
             <h3 className="font-bold text-gray-900">{t('registro_de_historial', 'Registro de historial')}</h3>
             <p className="text-sm text-gray-500 mt-1">
@@ -286,7 +286,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden mt-4">
-        <div className="p-6 flex items-start justify-between gap-4">
+        <div className="p-4 sm:p-6 flex items-start justify-between gap-4">
           <div>
             <h3 className="font-bold text-gray-900">{t('grabacion_de_audio', 'Grabación de audio')}</h3>
             <p className="text-sm text-gray-500 mt-1">
@@ -326,7 +326,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden mt-4">
-        <div className="p-6 flex items-start justify-between gap-4">
+        <div className="p-4 sm:p-6 flex items-start justify-between gap-4">
           <div>
             <h3 className="font-bold text-gray-900">{t('fallback_de_reconocimiento_de_voz', 'Fallback de reconocimiento de voz')}</h3>
             <p className="text-sm text-gray-500 mt-1">
@@ -361,7 +361,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden mt-4">
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <h3 className="font-bold text-gray-900">{t('maximo_de_tarjetas_por_mazo', 'Máximo de tarjetas por mazo')}</h3>
           <p className="text-sm text-gray-500 mt-1">
             {t('al_importar_texto_csv_o_youtube_si_superas', 'Al importar texto, CSV o YouTube, si superás este límite se dividirá automáticamente en varios mazos.')}
@@ -372,7 +372,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
                 key={option}
                 type="button"
                 onClick={() => handleMaxCardsChange(option)}
-                className={`py-2 rounded-xl border text-sm font-semibold transition ${
+                className={`min-h-[44px] py-2 rounded-xl border text-sm font-semibold transition ${
                   settings.maxCardsPerDeck === option
                     ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
                     : 'border-slate-200 bg-white text-gray-700 hover:border-indigo-300'

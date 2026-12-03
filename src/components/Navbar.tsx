@@ -59,13 +59,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, onLogout }) => {
     onNavigate(path.replace('/', ''));
   };
 
+  const isFocusedWorkspace =
+    location.pathname.startsWith('/game') || location.pathname.startsWith('/editor');
+
   return (
     <nav className="bg-white border-b border-slate-200 sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between h-14">
-          <div className="flex items-center gap-6">
-            <Link to="/dashboard" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-sm">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
+        <div className="flex items-center justify-between h-12 sm:h-14 gap-2">
+          <div className="flex items-center gap-4 lg:gap-6 min-w-0">
+            <Link to="/dashboard" className="flex items-center gap-2 min-w-0">
+              <div className="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 21c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9" />
                   <path d="M12 21c4.97 0 9-4.03 9-9" opacity="0.4" />
@@ -76,8 +79,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, onLogout }) => {
                   <path d="M19 12h2" />
                 </svg>
               </div>
-              <span className="text-xl font-black text-slate-900 hidden sm:block">Glimmind</span>
-              <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-full">v{APP_VERSION}</span>
+              <span className="text-lg sm:text-xl font-black text-slate-900 truncate">Glimmind</span>
+              <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 sm:py-1 rounded-full hidden sm:inline-block shrink-0">v{APP_VERSION}</span>
             </Link>
 
             <div className="hidden md:flex items-center gap-1 bg-slate-50 rounded-xl p-1">
@@ -87,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, onLogout }) => {
                   <button
                     key={item.path}
                     onClick={() => handleNavClick(item.path)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
                       isActive
                         ? 'bg-white text-indigo-600 shadow-sm'
                         : 'text-slate-600 hover:text-indigo-600 hover:bg-white'
@@ -101,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, onLogout }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <LanguageSelector variant="compact" />
             <UserMenu
               user={user}
@@ -111,6 +114,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, onLogout }) => {
           </div>
         </div>
       </div>
+
+      {!isFocusedWorkspace && (
+        <div
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-slate-100 bg-slate-50/70 px-2 py-1 flex items-center justify-around gap-1 overflow-x-auto"
+        >
+          {VISIBLE_NAV_ITEMS.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <button
+                key={item.path}
+                onClick={() => handleNavClick(item.path)}
+                className={`flex-1 min-h-[40px] flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                  isActive
+                    ? 'bg-white text-indigo-600 shadow-sm'
+                    : 'text-slate-600 hover:text-indigo-600 hover:bg-white/70'
+                }`}
+              >
+                <span className="shrink-0 [&>svg]:w-4 [&>svg]:h-4">{item.icon}</span>
+                <span>{t(item.labelKey)}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </nav>
   );
 };

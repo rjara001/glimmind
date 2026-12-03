@@ -26,11 +26,11 @@ export const GoalWidget: React.FC<GoalWidgetProps> = ({ progress, onSetTarget })
   ];
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-      <div className="flex flex-col lg:flex-row items-center gap-6">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6">
+      <div className="flex flex-col lg:flex-row items-center gap-4 sm:gap-6">
         <div className="flex flex-col items-center">
-          <div className="relative w-28 h-28">
-            <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28">
+            <svg className="w-24 h-24 sm:w-28 sm:h-28 -rotate-90" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r={RING_RADIUS} fill="none" stroke="#e2e8f0" strokeWidth="10" />
               <circle
                 cx="50"
@@ -46,16 +46,16 @@ export const GoalWidget: React.FC<GoalWidgetProps> = ({ progress, onSetTarget })
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-black text-slate-900">{goalProgress}/{progress.goalTarget}</span>
+              <span className="text-xl sm:text-2xl font-black text-slate-900 tabular-nums">{goalProgress}/{progress.goalTarget}</span>
               <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wide">{t('repasos', { ns: 'nav', defaultValue: 'repasos' })}</span>
             </div>
           </div>
-          <h3 className="text-sm font-bold text-slate-800 mt-3">{t('meta_diaria', { ns: 'nav', defaultValue: 'Meta diaria' })}</h3>
+          <h3 className="text-sm font-bold text-slate-800 mt-2 sm:mt-3">{t('meta_diaria', { ns: 'nav', defaultValue: 'Meta diaria' })}</h3>
         </div>
 
-        <div className="flex-1 w-full">
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 bg-orange-50 border border-orange-100 text-orange-600 text-sm font-bold px-3 py-1.5 rounded-xl">
+        <div className="flex-1 w-full min-w-0">
+          <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-3 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 bg-orange-50 border border-orange-100 text-orange-600 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl tabular-nums">
               🔥 {t('racha', { ns: 'nav', defaultValue: 'Racha' })}: {progress.streak} {progress.streak === 1 ? t('dia', { ns: 'nav', defaultValue: 'día' }) : t('dias', { ns: 'nav', defaultValue: 'días' })}
             </span>
             <span className="text-xs text-slate-400 font-medium">
@@ -63,10 +63,10 @@ export const GoalWidget: React.FC<GoalWidgetProps> = ({ progress, onSetTarget })
             </span>
           </div>
           <div className="mt-4">
-            <p className="text-xs font-semibold text-slate-500 mb-2">{t('hoy_por_estado', { ns: 'nav', defaultValue: 'Hoy por estado' })}</p>
-            <div className="flex flex-wrap gap-2">
+            <p className="text-xs font-semibold text-slate-500 mb-2 text-center lg:text-left">{t('hoy_por_estado', { ns: 'nav', defaultValue: 'Hoy por estado' })}</p>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-1.5 sm:gap-2">
               {stateItems.map((item) => (
-                <span key={item.key} className="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-100 text-xs font-semibold text-slate-600 px-2.5 py-1 rounded-lg">
+                <span key={item.key} className="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-100 text-xs font-semibold text-slate-600 px-2.5 py-1 rounded-lg tabular-nums">
                   <span className={`w-2 h-2 rounded-full ${item.dotClass}`} />
                   {item.label}: {today.byState[item.key]}
                 </span>
@@ -76,15 +76,15 @@ export const GoalWidget: React.FC<GoalWidgetProps> = ({ progress, onSetTarget })
         </div>
 
         <div className="w-full lg:w-40">
-          <p className="text-xs font-semibold text-slate-500 mb-2">{t('cambiar_meta', { ns: 'nav', defaultValue: 'Cambiar meta' })}</p>
-          <div className="flex lg:flex-col gap-2">
+          <p className="text-xs font-semibold text-slate-500 mb-2 text-center lg:text-left">{t('cambiar_meta', { ns: 'nav', defaultValue: 'Cambiar meta' })}</p>
+          <div className="grid grid-cols-3 lg:flex lg:flex-col gap-2">
             {GOAL_PRESETS.map((target) => {
               const isActive = progress.goalTarget === target;
               return (
                 <button
                   key={target}
                   onClick={() => onSetTarget(target)}
-                  className={`flex-1 px-4 py-2 rounded-xl text-sm font-bold transition ${
+                  className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition tabular-nums ${
                     isActive
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'

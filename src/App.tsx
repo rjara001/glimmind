@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useSearchParams, useLocation } from 'react-router-dom';
 import { LandingPage } from './components/views/LandingPage';
 import { Dashboard } from './components/views/Dashboard';
 import { GameView } from './components/views/GameView';
@@ -41,6 +41,7 @@ const AppContent: React.FC = () => {
   const { showToast } = useToast();
   const { user, logout, setUser } = useAuth();
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const { view, navigate, goBack, isReturningToGame } = useNavigation();
   const { lastPlayedId, setLastPlayedId } = useAppBootstrap(navigate);
 
@@ -220,12 +221,13 @@ const AppContent: React.FC = () => {
   }
 
   const isGuest = user?.uid === GUEST_UID;
+  const isLandingRoute = !user && location.pathname === '/';
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-[100dvh] bg-slate-50 flex flex-col overflow-x-clip">
       <Navbar onNavigate={navigate as (view: string) => void} onLogout={logout} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+      <main className={isLandingRoute ? 'flex-1 w-full' : 'flex-1 max-w-7xl w-full mx-auto px-3 py-4 sm:px-4 sm:py-6'}>
         {isGuest && <GuestBanner onDismiss={() => {}} />}
 
         <Routes>

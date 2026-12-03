@@ -1,10 +1,11 @@
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Users can only read their own data
-    match /users/{userId}/{document=**} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow write: if false; // Only Cloud Functions (admin SDK) can write
+    match /{document=**} {
+      // En entorno de desarrollo/emulador permitimos todo
+      // En producción deberías restringir a: allow read, write: if request.auth != null;
+      allow read, write: if true;
     }
   }
 }

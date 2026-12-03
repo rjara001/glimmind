@@ -113,7 +113,7 @@ export const GameCard: React.FC<GameCardProps> = ({
   };
 
   return (
-    <div className={`w-full rounded-[2.5rem] shadow-[0_15px_45px_rgba(79,70,229,0.06)] border-4 p-5 md:p-6 text-center relative min-h-[100px] flex flex-col justify-center transition-all duration-500 ${colors.bg} ${colors.border} ${feedback === 'correct' ? 'ring-8 ring-emerald-400 border-emerald-500' : feedback === 'incorrect' ? 'ring-8 ring-rose-400 border-rose-500' : ''}`}>
+    <div className={`w-full rounded-3xl sm:rounded-[2.5rem] shadow-[0_15px_45px_rgba(79,70,229,0.06)] border-2 sm:border-4 px-4 py-5 pt-12 sm:pt-6 sm:p-5 md:p-6 text-center relative min-h-[100px] flex flex-col justify-center transition-all duration-500 ${colors.bg} ${colors.border} ${feedback === 'correct' ? 'ring-4 sm:ring-8 ring-emerald-400 border-emerald-500' : feedback === 'incorrect' ? 'ring-4 sm:ring-8 ring-rose-400 border-rose-500' : ''}`}>
       <style>{`
         @keyframes shake {
           0%, 100% { transform: translateX(0); }
@@ -152,7 +152,7 @@ export const GameCard: React.FC<GameCardProps> = ({
           ))}
         </div>
       )}
-      <span className={`text-[9px] font-black uppercase tracking-[0.3em] block mb-1 ${colors.text}`}>{renderLabel(labelTerm, voiceTermLang)}</span>
+      <span className={`text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.3em] block mb-1 px-6 ${colors.text}`}>{renderLabel(labelTerm, voiceTermLang)}</span>
 
       <CardBadges
         isFallbackActive={!!isFallbackActive}

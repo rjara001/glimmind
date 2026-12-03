@@ -85,7 +85,7 @@ export function CardStage(props: CardStageProps) {
 
   return (
     <>
-      <div className="w-full max-w-2xl flex justify-between items-center mb-2 px-4">
+      <div className="w-full max-w-2xl flex justify-between items-center mb-2 px-2 sm:px-4">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-slate-500">{t("pending", "Pendientes:")}</span>
           <span className={`text-sm font-bold ${cycleColorClass}`}>
@@ -142,7 +142,7 @@ export function CardStage(props: CardStageProps) {
                 seconds={REVEAL_AUTO_NEXT_SECONDS}
                 isRunning={isCountdownRunning}
                 onComplete={onCountdownComplete}
-                className="absolute bottom-14 right-4 z-40"
+                className="absolute bottom-3 right-3 sm:bottom-14 sm:right-4 z-40"
                 ariaLabel="Auto avance a la siguiente tarjeta"
               />
             )}
