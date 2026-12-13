@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { GUEST_UID } from '../constants/app';
+import { APP_VERSION } from '../constants/version';
 import type { MyfeedinWindow } from '../types/feedback-widget';
 
 const WIDGET_SRC = 'https://myfeedin.com/widget.js';
@@ -54,6 +55,14 @@ export const FeedbackWidget: React.FC = () => {
     script.setAttribute('data-project', PROJECT_ID);
     script.setAttribute('data-position', WIDGET_POSITION);
     script.setAttribute('data-color', WIDGET_COLOR);
+    const isProd =
+      import.meta.env.PROD &&
+      window.location.hostname !== 'localhost' &&
+      window.location.hostname !== '127.0.0.1';
+    if (isProd) {
+      script.setAttribute('data-auto-error-capture', 'true');
+      script.setAttribute('data-release', APP_VERSION);
+    }
     if (email) {
       script.setAttribute('data-user-email', email);
     }

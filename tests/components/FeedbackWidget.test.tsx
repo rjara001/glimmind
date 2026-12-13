@@ -58,6 +58,8 @@ describe('FeedbackWidget', () => {
     expect(script.getAttribute('data-position')).toBe('bottom-left');
     expect(script.getAttribute('data-color')).toBe('#2563eb');
     expect(script.hasAttribute('data-user-email')).toBe(false);
+    expect(script.hasAttribute('data-auto-error-capture')).toBe(false);
+    expect(script.hasAttribute('data-release')).toBe(false);
   });
 
   it('injects script with data-user-email when user is authenticated with email', () => {
