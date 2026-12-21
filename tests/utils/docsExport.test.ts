@@ -1,10 +1,46 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { DOCS_META, DOCS_SECTIONS } from '../../src/constants/docsContent';
-import { generateDocsMarkdown, downloadDocsMarkdown, printDocsAsPdf } from '../../src/utils/docsExport';
+import {
+  generateDocsMarkdown,
+  downloadDocsMarkdown,
+  downloadDocsPdf,
+} from '../../src/utils/docsExport';
+
+const saveMock = vi.fn();
+const textMock = vi.fn();
+const lineMock = vi.fn();
+const rectMock = vi.fn();
+const addPageMock = vi.fn();
+
+vi.mock('jspdf', () => {
+  return {
+    jsPDF: vi.fn().mockImplementation(function MockJsPDF() {
+      return {
+        internal: {
+          pageSize: {
+            getWidth: () => 210,
+            getHeight: () => 297,
+          },
+        },
+        setFont: vi.fn(),
+        setFontSize: vi.fn(),
+        setTextColor: vi.fn(),
+        setDrawColor: vi.fn(),
+        setFillColor: vi.fn(),
+        splitTextToSize: (text: string) => [text],
+        text: textMock,
+        line: lineMock,
+        rect: rectMock,
+        addPage: addPageMock,
+        save: saveMock,
+      };
+    }),
+  };
+});
 
 describe('docsExport', () => {
   beforeEach(() => {
-    vi.restoreAllMocks();
+    vi.clearAllMocks();
   });
 
   afterEach(() => {
@@ -57,11 +93,13 @@ describe('docsExport', () => {
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-url');
   });
 
-  it('calls window.print when exporting as PDF', () => {
+  it('generates and saves a .pdf file directly without calling window.print', async () => {
     const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
 
-    printDocsAsPdf();
+    await downloadDocsPdf(DOCS_META, DOCS_SECTIONS);
 
-    expect(printSpy).toHaveBeenCalledTimes(1);
+    expect(printSpy).not.toHaveBeenCalled();
+    expect(textMock).toHaveBeenCalled();
+    expect(saveMock).toHaveBeenCalledWith(`${DOCS_META.fileName}.pdf`);
   });
 });

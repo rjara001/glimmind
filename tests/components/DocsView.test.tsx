@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { DocsView } from '../../src/components/views/DocsView';
 import { DOCS_META, DOCS_SECTIONS } from '../../src/constants/docsContent';
@@ -37,8 +37,8 @@ describe('DocsView', () => {
     expect(downloadSpy).toHaveBeenCalledWith(DOCS_META, DOCS_SECTIONS);
   });
 
-  it('triggers PDF print when clicking Descargar PDF', () => {
-    const printSpy = vi.spyOn(docsExport, 'printDocsAsPdf').mockImplementation(() => {});
+  it('triggers direct PDF download when clicking Descargar PDF', async () => {
+    const pdfSpy = vi.spyOn(docsExport, 'downloadDocsPdf').mockResolvedValue(undefined);
 
     render(
       <MemoryRouter>
@@ -47,6 +47,8 @@ describe('DocsView', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /Descargar PDF/i }));
-    expect(printSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(pdfSpy).toHaveBeenCalledWith(DOCS_META, DOCS_SECTIONS);
+    });
   });
 });

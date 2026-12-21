@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DOCS_META, DOCS_SECTIONS } from '../../constants/docsContent';
 import type { DocsBlock, DocsCardTone } from '../../types/docs';
-import { downloadDocsMarkdown, printDocsAsPdf } from '../../utils/docsExport';
+import { downloadDocsMarkdown, downloadDocsPdf } from '../../utils/docsExport';
 
 const CARD_TONE_CLASSES: Record<DocsCardTone, string> = {
   neutral: 'border-slate-200 bg-slate-50/70',
@@ -225,12 +225,20 @@ function renderBlock(block: DocsBlock, index: number): React.ReactNode {
 }
 
 export const DocsView: React.FC = () => {
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+
   const handleDownloadMarkdown = () => {
     downloadDocsMarkdown(DOCS_META, DOCS_SECTIONS);
   };
 
-  const handleDownloadPdf = () => {
-    printDocsAsPdf();
+  const handleDownloadPdf = async () => {
+    if (isExportingPdf) return;
+    setIsExportingPdf(true);
+    try {
+      await downloadDocsPdf(DOCS_META, DOCS_SECTIONS);
+    } finally {
+      setIsExportingPdf(false);
+    }
   };
 
   return (
@@ -276,8 +284,9 @@ export const DocsView: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition"
+              onClick={() => void handleDownloadPdf()}
+              disabled={isExportingPdf}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-wait text-white text-sm font-semibold shadow-xs transition"
             >
               <svg
                 className="w-4 h-4"
@@ -292,7 +301,7 @@ export const DocsView: React.FC = () => {
                   d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                 />
               </svg>
-              Descargar PDF
+              {isExportingPdf ? 'Generando PDF...' : 'Descargar PDF'}
             </button>
           </div>
         </div>
