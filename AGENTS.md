@@ -1090,6 +1090,8 @@ Prose explanations MUST follow the table, never replace it.
 ```
 
 If any of these fail, the task is NOT done.
+
+> **Despliegue vía Git CD:** Do not run or propose manual `firebase deploy` commands when closing a task; Git CD deploys automatically on push to `main`.
 ---
 
 ## ❼ REGISTRO ÚNICO DE PUERTOS (local-first)
@@ -1098,3 +1100,14 @@ Antes de levantar servidores o configurar emuladores, consulta `~/.ports-registr
 Cada proyecto tiene un `offset` de 100 y puertos asignados (`firebase = base + offset`).
 No inventes puertos: lee el registro y respeta el rango de ESTE proyecto.
 Auditoría rápida en terminal: `ports` (tabla + puertos escuchando) y `ports-audit` (colisiones).
+
+---
+
+## ❽ Eficiencia de Cuota, Protocolo de Issues y HERDR (Estándar `dev-personal`)
+
+Reglas transversales homologadas con `~/dev-personal/.shared-rules/AGENTS.md`:
+
+- **1 Feature / 1 Fix = 1 Sesión limpia:** Al cerrar una tarea o superar ~6–8 turnos / ~40k tokens, sugerir abrir una sesión nueva (`+`).
+- **Escalado disciplinado de modelos:** Default `Gemini 4 Hydrogen (Medium)`; `Claude Sonnet 5.5 (Medium)` como segundo pulmón; escalar a `Neon`/`Carbon`/`Opus` solo tras bloqueo real; evitar `Orchestrator` en una sola *feature*.
+- **Protocolo de Issues (4 Pasos):** Documentar plan en `docs/issues/<prioridad>/` (nunca en `.kilo/plans/`), esperar aprobación explícita antes de implementar, mover a `docs/issues/done/` al terminar y esperar aprobación final para cerrar.
+- **HERDR:** Para leer logs de pestañas/terminales usar `~/.local/bin/herdr tab list`, `~/.local/bin/herdr pane list` y `~/.local/bin/herdr pane read <PANE_ID> --lines 100`.
